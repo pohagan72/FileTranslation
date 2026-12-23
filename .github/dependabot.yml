@@ -1,0 +1,42 @@
+version: 2
+
+updates:
+  # Production + dev Python dependencies. requirements-dev.txt pulls in
+  # requirements.txt via "-r", so Dependabot reports shared packages under
+  # both manifests; grouping keeps that from becoming duplicate PRs.
+  - package-ecosystem: pip
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+    open-pull-requests-limit: 5
+    labels:
+      - dependencies
+    groups:
+      dev-tooling:
+        patterns:
+          - black
+          - flake8
+          - mypy
+          - pytest*
+          - python-dotenv
+      runtime:
+        patterns:
+          - "*"
+        exclude-patterns:
+          - black
+          - flake8
+          - mypy
+          - pytest*
+          - python-dotenv
+
+  # Keep CI actions (checkout, setup-python) patched too.
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+    labels:
+      - dependencies
