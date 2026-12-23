@@ -9,7 +9,6 @@ from .docx_handler import DocxHandler
 from .pptx_handler import PptxHandler
 from .xlsx_handler import XlsxHandler
 
-
 _HANDLERS: Dict[str, DocumentHandler] = {
     h.extension: h for h in (DocxHandler(), PptxHandler(), XlsxHandler())
 }
